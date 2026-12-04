@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "srv-autenticacion",
+      "cwd": "${workspaceFolder}/srv-autenticacion",
+      "program": "${workspaceFolder}/srv-autenticacion/src/index.js",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "srv-gestion",
+      "cwd": "${workspaceFolder}/srv-gestion",
+      "program": "${workspaceFolder}/srv-gestion/src/index.js",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "srv-reportes",
+      "cwd": "${workspaceFolder}/srv-reportes",
+      "program": "${workspaceFolder}/srv-reportes/src/index.js",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Depurar todo el sistema",
+      "configurations": [
+        "srv-autenticacion",
+        "srv-gestion",
+        "srv-reportes"
+      ],
+      "preLaunchTask": "Base de datos local",
+      "stopAll": true
+    }
+  ]
+}

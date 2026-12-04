@@ -1,0 +1,18 @@
+{
+  "name": "base-datos-local",
+  "version": "1.0.0",
+  "description": "PostgreSQL local (PGlite) para desarrollar sin Supabase: carga los scripts de parametrization/ y escucha en 55431 (authentication) y 55432 (personal_management).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node iniciar.mjs",
+    "reiniciar": "node iniciar.mjs --borrar"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1"
+  }
+}

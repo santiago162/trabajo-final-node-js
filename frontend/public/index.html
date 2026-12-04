@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Gestión de Personal</title>
+  <link rel="icon" href="/icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <p id="cargando" class="cargando">Cargando…</p>
+
+  <!-- Acceso: un carnet colgado de su cordón -->
+  <main id="pantalla-acceso" class="acceso" hidden>
+    <div class="cordon" aria-hidden="true"><span class="cordon__gancho"></span></div>
+
+    <section class="carnet-acceso" aria-labelledby="titulo-acceso">
+      <div class="carnet-acceso__ranura" aria-hidden="true"></div>
+
+      <header class="carnet-acceso__cabeza">
+        <h1 id="titulo-acceso">Gestión de Personal</h1>
+        <p>Personas, teléfonos y redes sociales en un solo lugar.</p>
+      </header>
+
+      <div class="pestanas" role="tablist" aria-label="Acceso">
+        <button type="button" role="tab" id="tab-ingresar" aria-controls="form-ingresar" aria-selected="true" data-modo="ingresar">Iniciar sesión</button>
+        <button type="button" role="tab" id="tab-registrar" aria-controls="form-registrar" aria-selected="false" tabindex="-1" data-modo="registrar">Crear cuenta</button>
+      </div>
+
+      <p id="mensaje-acceso" class="mensaje" role="status" hidden></p>
+
+      <form id="form-ingresar" class="formulario" role="tabpanel" aria-labelledby="tab-ingresar" novalidate>
+        <div class="campo">
+          <label for="ingresar-correo">Correo</label>
+          <input id="ingresar-correo" name="correo" type="email" autocomplete="email" required>
+          <p class="campo__error" id="ingresar-correo-error"></p>
+        </div>
+        <div class="campo">
+          <label for="ingresar-password">Contraseña</label>
+          <input id="ingresar-password" name="password" type="password" autocomplete="current-password" required>
+          <p class="campo__error" id="ingresar-password-error"></p>
+        </div>
+        <button type="submit" class="boton boton--primario boton--ancho">Iniciar sesión</button>
+      </form>
+
+      <form id="form-registrar" class="formulario" role="tabpanel" aria-labelledby="tab-registrar" novalidate hidden>
+        <div class="campo">
+          <label for="registrar-nombre">Nombre</label>
+          <input id="registrar-nombre" name="nombre" autocomplete="name" maxlength="100" required>
+          <p class="campo__error" id="registrar-nombre-error"></p>
+        </div>
+        <div class="campo">
+          <label for="registrar-correo">Correo</label>
+          <input id="registrar-correo" name="correo" type="email" autocomplete="email" required>
+          <p class="campo__error" id="registrar-correo-error"></p>
+        </div>
+        <div class="campo">
+          <label for="registrar-password">Contraseña</label>
+          <input id="registrar-password" name="password" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="registrar-password-ayuda">
+          <p class="campo__ayuda" id="registrar-password-ayuda">Mínimo 8 caracteres, con mayúscula, minúscula y número.</p>
+          <p class="campo__error" id="registrar-password-error"></p>
+        </div>
+        <button type="submit" class="boton boton--primario boton--ancho">Crear cuenta</button>
+      </form>
+
+      <form id="form-verificar" class="formulario" novalidate hidden>
+        <p class="formulario__intro">Escriba el código de 6 dígitos que enviamos a <strong id="verificar-destino"></strong>. También puede abrir el enlace del correo.</p>
+        <div class="campo">
+          <label for="verificar-codigo">Código de verificación</label>
+          <input id="verificar-codigo" name="codigo" class="entrada-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+          <p class="campo__error" id="verificar-codigo-error"></p>
+        </div>
+        <button type="submit" class="boton boton--primario boton--ancho">Verificar cuenta</button>
+        <div class="formulario__extra">
+          <button type="button" class="enlace" id="btn-reenviar">Enviar otro código</button>
+          <button type="button" class="enlace" id="btn-volver">Usar otra cuenta</button>
+        </div>
+      </form>
+
+      <div class="proveedores" id="proveedores">
+        <p class="proveedores__titulo">O continúe con</p>
+        <div class="proveedores__botones">
+          <a class="boton boton--proveedor" id="btn-google" href="#">Google</a>
+          <a class="boton boton--proveedor" id="btn-facebook" href="#">Facebook</a>
+        </div>
+      </div>
+
+      <footer class="carnet-acceso__pie">
+        <ul class="servicios" data-servicios aria-label="Estado de los servicios"></ul>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Aplicación -->
+  <div id="pantalla-app" class="app" hidden>
+    <header class="barra">
+      <p class="barra__marca">Gestión de Personal</p>
+      <nav class="menu" aria-label="Secciones">
+        <button type="button" data-vista="personas" aria-current="page">Personas</button>
+        <button type="button" data-vista="redes">Redes sociales</button>
+        <button type="button" data-vista="cuenta">Mi cuenta</button>
+      </nav>
+      <div class="barra__acciones">
+        <ul class="servicios servicios--barra" data-servicios aria-label="Estado de los servicios"></ul>
+        <button type="button" class="boton boton--primario" id="btn-reporte">Descargar reporte PDF</button>
+        <button type="button" class="boton boton--sutil" id="btn-salir">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main class="contenido">
+      <section id="vista-personas" class="vista" aria-labelledby="titulo-personas">
+        <header class="vista__cabeza">
+          <div>
+            <h2 id="titulo-personas">Personas</h2>
+            <p class="vista__resumen" id="resumen-personas"></p>
+          </div>
+          <div class="vista__herramientas">
+            <label class="buscador">
+              <span class="oculto">Buscar persona</span>
+              <input type="search" id="buscar-persona" placeholder="Buscar por nombre o ciudad" autocomplete="off">
+            </label>
+            <button type="button" class="boton boton--primario" id="btn-nueva-persona">Agregar persona</button>
+          </div>
+        </header>
+        <div id="lista-personas" class="carnets" aria-live="polite"></div>
+      </section>
+
+      <section id="vista-redes" class="vista" aria-labelledby="titulo-redes" hidden>
+        <header class="vista__cabeza">
+          <div>
+            <h2 id="titulo-redes">Redes sociales</h2>
+            <p class="vista__resumen">Las redes de esta lista son las que se pueden asignar a cada persona.</p>
+          </div>
+          <div class="vista__herramientas">
+            <button type="button" class="boton boton--primario" id="btn-nueva-red">Agregar red social</button>
+          </div>
+        </header>
+        <div id="lista-redes"></div>
+      </section>
+
+      <section id="vista-cuenta" class="vista" aria-labelledby="titulo-cuenta" hidden>
+        <header class="vista__cabeza">
+          <div>
+            <h2 id="titulo-cuenta">Mi cuenta</h2>
+            <p class="vista__resumen">Datos de la cuenta con la que inició sesión.</p>
+          </div>
+        </header>
+        <div id="detalle-cuenta"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ficha de una persona (panel lateral) -->
+  <dialog id="ficha" class="ficha" aria-labelledby="ficha-nombre"></dialog>
+
+  <!-- Formularios y confirmaciones -->
+  <dialog id="dialogo" class="dialogo"></dialog>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+</body>
+</html>

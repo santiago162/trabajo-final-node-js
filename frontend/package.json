@@ -1,0 +1,14 @@
+{
+  "name": "gestion-personal-frontend",
+  "version": "1.0.0",
+  "description": "Interfaz web de Gestión de Personal: usa srv-autenticacion, srv-gestion y srv-reportes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.mjs",
+    "dev": "node --watch-path=servidor.mjs servidor.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

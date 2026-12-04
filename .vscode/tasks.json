@@ -1,0 +1,240 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Base de datos local",
+      "detail": "PostgreSQL local (PGlite) en 55431 y 55432",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "iniciar.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/base-datos-local"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "base-datos-local",
+        "pattern": {
+          "regexp": "^(__nunca__)(coincide)(esto)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Iniciando base de datos local",
+          "endsPattern": "Base de datos local lista"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "sistema"
+      }
+    },
+    {
+      "label": "srv-autenticacion",
+      "detail": "Inicia srv-autenticacion en http://localhost:3001 (se reinicia al guardar el código o el .env)",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "--watch-path=src",
+        "--watch-path=.env",
+        "src/index.js"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/srv-autenticacion"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "srv-autenticacion",
+        "pattern": {
+          "regexp": "^(__nunca__)(coincide)(esto)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Restarting",
+          "endsPattern": "escuchando en el puerto"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "sistema"
+      }
+    },
+    {
+      "label": "srv-gestion",
+      "detail": "Inicia srv-gestion en http://localhost:3000 (se reinicia al guardar el código o el .env)",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "--watch-path=src",
+        "--watch-path=.env",
+        "src/index.js"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/srv-gestion"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "srv-gestion",
+        "pattern": {
+          "regexp": "^(__nunca__)(coincide)(esto)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Restarting",
+          "endsPattern": "escuchando en el puerto"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "sistema"
+      }
+    },
+    {
+      "label": "srv-reportes",
+      "detail": "Inicia srv-reportes en http://localhost:3002 (se reinicia al guardar el código o el .env)",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "--watch-path=src",
+        "--watch-path=.env",
+        "src/index.js"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/srv-reportes"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "srv-reportes",
+        "pattern": {
+          "regexp": "^(__nunca__)(coincide)(esto)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Restarting",
+          "endsPattern": "escuchando en el puerto"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "sistema"
+      }
+    },
+    {
+      "label": "Frontend",
+      "detail": "Interfaz web en http://localhost:4000 (se reinicia al guardar servidor.mjs; para ver cambios de public/ basta recargar el navegador)",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "--watch-path=servidor.mjs",
+        "servidor.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "frontend",
+        "pattern": {
+          "regexp": "^(__nunca__)(coincide)(esto)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Iniciando frontend",
+          "endsPattern": "Frontend listo"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "sistema"
+      }
+    },
+    {
+      "label": "Iniciar todo",
+      "detail": "Base de datos local, los tres microservicios y el frontend",
+      "dependsOn": [
+        "Base de datos local",
+        "srv-autenticacion",
+        "srv-gestion",
+        "srv-reportes",
+        "Frontend"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Configurar credenciales (EmailJS, Google, Facebook)",
+      "detail": "Pide cada valor y lo guarda en srv-autenticacion/.env (los secretos se ocultan)",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "configurar-credenciales.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/configuracion-local"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "clear": true
+      }
+    },
+    {
+      "label": "Reiniciar base de datos local",
+      "detail": "Borra los datos locales y vuelve a los datos de ejemplo (detenga antes la base local)",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "iniciar.mjs",
+        "--borrar"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/base-datos-local"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "base-datos-local-reinicio",
+        "pattern": {
+          "regexp": "^(__nunca__)(coincide)(esto)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Iniciando base de datos local",
+          "endsPattern": "Base de datos local lista"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

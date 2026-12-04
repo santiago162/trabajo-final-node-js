@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "**/node_modules": true,
+    "base-datos-local/datos": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "base-datos-local/datos": true
+  },
+  "git.autoRepositoryDetection": "subFolders",
+  "git.openRepositoryInParentFolders": "always"
+}
