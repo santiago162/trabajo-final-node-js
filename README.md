@@ -7,6 +7,17 @@ Backend en Node.js y Express para administrar el personal de una organización: 
 
 Son tres microservicios independientes, cada uno en su propia rama y con su propio despliegue. Comparten `JWT_SECRET`: autenticación firma el token y los otros dos lo verifican por su cuenta.
 
+> **El código de cada microservicio está en su rama, no en `main`:**
+>
+> | Rama | Contenido |
+> |---|---|
+> | [`srv-autenticacion`](https://github.com/santiago162/trabajo-final-node-js/tree/srv-autenticacion) | Registro, verificación con EmailJS, login con correo, Google y Facebook, y JWT |
+> | [`srv-gestion`](https://github.com/santiago162/trabajo-final-node-js/tree/srv-gestion) | CRUD de personas, teléfonos, redes sociales y perfiles sociales |
+> | [`srv-reportes`](https://github.com/santiago162/trabajo-final-node-js/tree/srv-reportes) | Reporte de personas en PDF con `pdfkit` |
+> | `main` (esta rama) | Documentación, SQL, Postman, evidencias y el cliente web `frontend/` |
+>
+> Para verlas en GitHub, use el selector de ramas o los enlaces de la tabla.
+
 ## Contenido
 
 1. [Arquitectura](#1-arquitectura)
@@ -99,7 +110,7 @@ Si la persona cancela, el `state` no es válido o el proveedor no entrega un cor
 
 | Rama | Contenido | Plataforma | Dirección pública |
 |---|---|---|---|
-| `main` | README, `parametrization/` (SQL), `postman/`, `docs/` | No se despliega | — |
+| `main` | README, `parametrization/` (SQL), `postman/`, `docs/`, el cliente web `frontend/` y herramientas para trabajar en local (`base-datos-local/`, `configuracion-local/`, `.vscode/`, `INICIO-RAPIDO.md`) | No se despliega | — |
 | `srv-autenticacion` | Solo el microservicio de autenticación | Render | `https://REEMPLAZAR-srv-autenticacion.onrender.com` |
 | `srv-gestion` | Solo el microservicio de gestión de personal | Render | `https://REEMPLAZAR-srv-gestion.onrender.com` |
 | `srv-reportes` | Solo el microservicio de reportes | Render | `https://REEMPLAZAR-srv-reportes.onrender.com` |
@@ -116,7 +127,7 @@ Si la persona cancela, el `state` no es válido o el proveedor no entrega un cor
 Requisitos: **Node.js 20.12 o superior** (se usa `process.loadEnvFile()` para leer `.env`), Git y un proyecto de Supabase con los esquemas creados (sección 4).
 
 ```bash
-git clone <URL-DEL-REPOSITORIO> gestion-personal-backend
+git clone https://github.com/santiago162/trabajo-final-node-js.git gestion-personal-backend
 cd gestion-personal-backend               # rama main: documentación, SQL y Postman
 
 # Cada servicio en su propia carpeta, desde su rama
@@ -125,7 +136,7 @@ git worktree add srv-gestion srv-gestion
 git worktree add srv-reportes srv-reportes
 ```
 
-> Las carpetas `srv-*` están en el `.gitignore` de `main`. También puede clonar cada rama por separado: `git clone -b srv-gestion --single-branch <URL> srv-gestion`.
+> Cada carpeta `srv-*` es un *worktree*: muestra el contenido de su rama y sus commits van a esa rama. Por eso `main` las ignora en su `.gitignore`: el código de los servicios no se guarda en `main`, sino en sus ramas. También puede clonar cada rama por separado: `git clone -b srv-gestion --single-branch https://github.com/santiago162/trabajo-final-node-js.git srv-gestion`.
 
 En cada servicio:
 

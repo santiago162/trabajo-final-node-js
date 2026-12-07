@@ -2,5 +2,10 @@ node_modules/
 .env
 .env.*
 !.env.example
-# Las ramas de servicio se trabajan como worktrees dentro de esta carpeta
+# El código de cada microservicio está en su propia rama (srv-autenticacion,
+# srv-gestion y srv-reportes), no en main. En local, cada rama se abre como
+# worktree en una carpeta srv-* dentro de esta; main las ignora para no
+# duplicar ese código.
 /srv-*/
+# Datos de la base PostgreSQL local (se crean al iniciar base-datos-local)
+/base-datos-local/datos/
